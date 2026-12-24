@@ -75,6 +75,7 @@ const Landing = () => {
   ];
 
   const basicFeatures = [
+    "Até 5 barbeiros (R$ 20/mês por barbeiro extra)",
     "Painel Administrativo Completo",
     "Aba Hoje - Visão geral diária",
     "Agenda - Gestão de horários",
@@ -86,6 +87,7 @@ const Landing = () => {
   ];
 
   const proFeatures = [
+    "Barbeiros ilimitados",
     "Tudo do plano Básico",
     "Produtos - Controle de estoque",
     "Promoções - Campanhas inteligentes",
@@ -312,7 +314,7 @@ const Landing = () => {
                   <CardTitle className="text-2xl">Básico</CardTitle>
                   <CardDescription>Ideal para começar</CardDescription>
                   <div className="pt-4">
-                    <span className="text-4xl font-bold">R$ 99,90</span>
+                    <span className="text-4xl font-bold">R$ 119,90</span>
                     <span className="text-muted-foreground">/mês</span>
                   </div>
                 </CardHeader>
@@ -345,7 +347,7 @@ const Landing = () => {
                   </CardTitle>
                   <CardDescription>Acesso completo a tudo</CardDescription>
                   <div className="pt-4">
-                    <span className="text-4xl font-bold text-gradient">R$ 199,90</span>
+                    <span className="text-4xl font-bold text-gradient">R$ 250,00</span>
                     <span className="text-muted-foreground">/mês</span>
                   </div>
                 </CardHeader>
