@@ -12,6 +12,15 @@ describe("getDbErrorMessage", () => {
     expect(getDbErrorMessage(err, "padrão")).toBe("Você só pode alterar o status deste atendimento.");
   });
 
+  it("mostra horário tomado e endereço em uso, mas não a mensagem técnica do Postgres", () => {
+    expect(getDbErrorMessage({ code: "23P01", message: "Este horário acabou de ser reservado. Escolha outro." }, "padrão")).toBe(
+      "Este horário acabou de ser reservado. Escolha outro.",
+    );
+    expect(
+      getDbErrorMessage({ code: "23505", message: 'duplicate key value violates unique constraint "x"' }, "padrão"),
+    ).toBe("padrão");
+  });
+
   it("usa o texto padrão para erro técnico desconhecido", () => {
     expect(getDbErrorMessage({ code: "08006", message: "connection failure" }, "padrão")).toBe("padrão");
     expect(getDbErrorMessage(null, "padrão")).toBe("padrão");

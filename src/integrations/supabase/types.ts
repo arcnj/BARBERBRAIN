@@ -426,6 +426,7 @@ export type Database = {
           name: string;
           slug: string;
           status: string;
+          trial_ends_at: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -435,6 +436,7 @@ export type Database = {
           name: string;
           slug: string;
           status?: string;
+          trial_ends_at?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -443,6 +445,7 @@ export type Database = {
           name?: string;
           slug?: string;
           status?: string;
+          trial_ends_at?: string | null;
           updated_at?: string;
         };
         Relationships: [];
@@ -2268,6 +2271,10 @@ export type Database = {
         };
         Returns: string;
       };
+      create_barbershop: {
+        Args: { p_name: string; p_slug: string };
+        Returns: string;
+      };
       current_barbershop_id: {
         Args: Record<PropertyKey, never>;
         Returns: string;
@@ -2304,6 +2311,10 @@ export type Database = {
         Returns: boolean;
       };
       is_any_shop_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_barbershop_slug_available: {
+        Args: { p_slug: string };
+        Returns: boolean;
+      };
       is_member: { Args: { p_shop: string }; Returns: boolean };
       is_own_barber: { Args: { p_barber: string }; Returns: boolean };
       is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };

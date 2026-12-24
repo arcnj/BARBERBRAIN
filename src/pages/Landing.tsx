@@ -75,6 +75,7 @@ const Landing = () => {
   ];
 
   const basicFeatures = [
+    "Até 5 barbeiros (R$ 20/mês por barbeiro extra)",
     "Painel Administrativo Completo",
     "Aba Hoje - Visão geral diária",
     "Agenda - Gestão de horários",
@@ -86,6 +87,7 @@ const Landing = () => {
   ];
 
   const proFeatures = [
+    "Barbeiros ilimitados",
     "Tudo do plano Básico",
     "Produtos - Controle de estoque",
     "Promoções - Campanhas inteligentes",
@@ -149,10 +151,10 @@ const Landing = () => {
               <a href="#testimonials" className="text-muted-foreground hover:text-foreground transition-colors">Depoimentos</a>
             </nav>
             <div className="flex items-center gap-3">
-              <Button variant="ghost" onClick={() => navigate("/auth")}>
+              <Button variant="ghost" onClick={() => navigate("/auth?modo=entrar")}>
                 Entrar
               </Button>
-              <Button onClick={() => navigate("/auth")} className="bg-primary hover:bg-primary/90">
+              <Button onClick={() => navigate("/assinar")} className="bg-primary hover:bg-primary/90">
                 Começar Grátis
               </Button>
             </div>
@@ -183,7 +185,7 @@ const Landing = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <Button size="lg" onClick={() => navigate("/auth")} className="text-lg px-8 bg-primary hover:bg-primary/90">
+                <Button size="lg" onClick={() => navigate("/assinar")} className="text-lg px-8 bg-primary hover:bg-primary/90">
                   Começar Agora - 7 dias grátis
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -312,7 +314,7 @@ const Landing = () => {
                   <CardTitle className="text-2xl">Básico</CardTitle>
                   <CardDescription>Ideal para começar</CardDescription>
                   <div className="pt-4">
-                    <span className="text-4xl font-bold">R$ 99,90</span>
+                    <span className="text-4xl font-bold">R$ 119,90</span>
                     <span className="text-muted-foreground">/mês</span>
                   </div>
                 </CardHeader>
@@ -326,7 +328,7 @@ const Landing = () => {
                   <Button 
                     className="w-full mt-6" 
                     variant="outline"
-                    onClick={() => navigate("/auth")}
+                    onClick={() => navigate("/assinar")}
                   >
                     Começar Grátis
                   </Button>
@@ -345,7 +347,7 @@ const Landing = () => {
                   </CardTitle>
                   <CardDescription>Acesso completo a tudo</CardDescription>
                   <div className="pt-4">
-                    <span className="text-4xl font-bold text-gradient">R$ 199,90</span>
+                    <span className="text-4xl font-bold text-gradient">R$ 250,00</span>
                     <span className="text-muted-foreground">/mês</span>
                   </div>
                 </CardHeader>
@@ -358,7 +360,7 @@ const Landing = () => {
                   ))}
                   <Button 
                     className="w-full mt-6 bg-primary hover:bg-primary/90"
-                    onClick={() => navigate("/auth")}
+                    onClick={() => navigate("/assinar")}
                   >
                     Começar Grátis
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -418,7 +420,7 @@ const Landing = () => {
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
               Junte-se a mais de 500 barbearias que já estão aumentando seu faturamento com o BarberBrain.
             </p>
-            <Button size="lg" onClick={() => navigate("/auth")} className="text-lg px-8 bg-primary hover:bg-primary/90">
+            <Button size="lg" onClick={() => navigate("/assinar")} className="text-lg px-8 bg-primary hover:bg-primary/90">
               Começar Agora - É Grátis
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
