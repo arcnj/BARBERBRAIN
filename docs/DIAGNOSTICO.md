@@ -62,6 +62,9 @@ Novos achados (registrados durante a 1.0d):
 - **N-06 (alto, regressão da 1.0d, corrigida)**: Clientes, Hoje, Aniversariantes, Assinantes e Analista buscavam os clientes em `user_roles`; com a regra nova cada usuário vê só o próprio papel e as listas ficaram vazias (o erro era ignorado em silêncio). Agora buscam em `barbershop_members` da barbearia da equipe.
 - **N-07 (crítico, corrigido na 1.6)**: `reset-barber-password` aceitava qualquer `userId` de quem tivesse papel global de admin: o dono de uma barbearia trocava a senha do dono de outra e entrava na conta dele. Agora recebe o `barberId`, exige ser admin da barbearia daquele barbeiro e recusa trocar senha de admin.
 - **N-08 (alto, corrigido na 1.6)**: `create-barber-user` não colocava o novo barbeiro como membro da barbearia quando havia mais de uma barbearia (login sem acesso a nada) e permitia ligar o login a barbeiro de outra barbearia.
+- **N-09 (atrito de uso, corrigido na 1.0f)**: a mensagem "Este horário acabou de ser reservado" (1.5) e outras levantadas pelo banco com os códigos 23P01/23505 apareciam como erro genérico; agora aparecem, sem vazar mensagem técnica do Postgres.
+- **N-10 (aberto, decisão do dono)**: a página de vendas mostra Básico R$ 99,90 e Pro R$ 199,90, mas os preços decididos são Básico R$ 119,90 (5 barbeiros + R$ 20 por extra) e Pro R$ 250.
+- **N-11 (transição)**: quem se cadastra em `/auth` sem link ainda entra como cliente da única barbearia existente; com a segunda barbearia cadastrada isso deixa de acontecer. Tratar junto com a remoção do `current_barbershop_id` implícito.
 - **N-04 (baixo, aberto)**: o admin pode incluir qualquer usuário (pelo id) como membro da própria barbearia e assim ver o perfil dele. Exige conhecer o id; tratar junto com o convite de barbeiros (1.0e).
 
 ## 1. Mapa do aplicativo
