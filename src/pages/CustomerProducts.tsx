@@ -78,7 +78,7 @@ export default function CustomerProducts() {
     if (!shopId) return;
     try {
       const { data: productsData, error: productsError } = await supabase
-        .from("products")
+        .from("products_public")
         .select("id, name, description, price, image_url, category, stock_quantity")
         .eq("barbershop_id", shopId)
         .eq("active", true)
