@@ -71,3 +71,12 @@ Com Docker instalado:
 npm run db:start   # Supabase local com migrations + seed (logins em supabase/seed.sql, senha123)
 npm run dev        # usa o .env; para o banco local, use a URL e a anon key que o db:start imprimir
 ```
+
+## Manter o projeto ativo (plano gratuito)
+
+O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias sem uso do banco (aconteceu em 12/11 e em 24/12).
+O workflow **Supabase (manter ativo)** (`.github/workflows/supabase-keepalive.yml`) faz uma consulta só de leitura todo dia às 06:17 (Brasília), com os mesmos segredos do deploy.
+
+- Se o projeto já estiver pausado, o workflow falha e o GitHub avisa por e-mail: retome em supabase.com → projeto → **Resume project** e rode o workflow de novo em **Actions → Run workflow**.
+- O GitHub desliga workflows agendados depois de 60 dias sem nenhum commit no repositório; se isso acontecer, reative em **Actions → Supabase (manter ativo) → Enable workflow**.
+- Antes de ter barbearias pagantes, passe para o **Supabase Pro**: não pausa e tem backup diário.
