@@ -2161,6 +2161,7 @@ export type Database = {
       products_public: {
         Row: {
           active: boolean | null;
+          barbershop_id: string;
           category: string | null;
           created_at: string;
           description: string | null;
@@ -2174,6 +2175,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           active?: boolean | null;
+          barbershop_id?: string | null;
           category?: string | null;
           created_at?: string | null;
           description?: string | null;
@@ -2186,6 +2188,7 @@ export type Database = {
         };
         Update: {
           active?: boolean | null;
+          barbershop_id?: string | null;
           category?: string | null;
           created_at?: string | null;
           description?: string | null;
@@ -2196,7 +2199,15 @@ export type Database = {
           stock_quantity?: number | null;
           updated_at?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "products_barbershop_id_fkey";
+            columns: ["barbershop_id"];
+            isOneToOne: false;
+            referencedRelation: "barbershops";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Functions: {

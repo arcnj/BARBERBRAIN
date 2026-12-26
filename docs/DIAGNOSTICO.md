@@ -48,7 +48,7 @@ As migrations foram aplicadas do zero num Postgres 16 local (com simulação mí
 | C-05 | ✅ Corrigido: toda política filtra pela barbearia; teste de isolamento com duas barbearias | 1.0a–1.0d |
 | A-01 | ✅ Corrigido: premiação paga uma única vez | 1.0d parte 1 |
 | A-02 | ✅ Corrigido: só admin envia imagens e só altera ou apaga o que ele mesmo enviou | 1.0d parte 2 |
-| A-03 | ⏳ Parcial: cliente só vê barbeiros da própria barbearia, mas ainda vê e-mail e telefone deles e o `cost_price` dos produtos | próxima etapa de catálogo |
+| A-03 | ✅ Corrigido: cliente lê barbeiros e produtos só pelas views `barbers_public`/`products_public` (sem e-mail, telefone, `user_id` e preço de custo, e só da barbearia dele); a equipe continua lendo as tabelas | Etapa 1.2 |
 | A-04 | ✅ Corrigido: cupom de aniversário de uso único e limite do combo aplicados na `create_appointment` | Etapa 1.5 |
 | A-05 | ✅ Corrigido: “Excluir” virou “Desativar”; desativar ou apagar o cadastro tira o papel de barbeiro na hora (gatilho `sync_barber_access`) | Etapa 1.6 |
 | A-06 | ✅ Corrigido: edge functions conferem “admin da barbearia do barbeiro”, não trocam senha de admin, desfazem o usuário se algo falhar; senha gerada com `crypto.getRandomValues` | Etapa 1.0e/1.6 |

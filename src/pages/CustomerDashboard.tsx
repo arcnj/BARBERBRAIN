@@ -255,7 +255,7 @@ export default function CustomerDashboard() {
           total_price,
           notes,
           created_at,
-          preferred_barber:barbers!orders_preferred_barber_id_fkey(name),
+          preferred_barber:barbers_public!orders_preferred_barber_id_fkey(name),
           order_items(
             id,
             price,
@@ -297,7 +297,7 @@ export default function CustomerDashboard() {
     try {
       // Fetch products
       const { data: productsData, error: productsError } = await supabase
-        .from("products")
+        .from("products_public")
         .select("id, name, description, price, image_url, category, stock_quantity")
         .eq("barbershop_id", shopId)
         .eq("active", true)

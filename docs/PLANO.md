@@ -104,7 +104,7 @@ Vem antes das demais porque todas as políticas da Fase 1 passam a ser escritas 
 **Riscos**: se algum barbeiro hoje sobe imagens ou movimenta estoque pela API, perde a permissão. Pela UI isso já não acontece, porque essas abas são só do admin.
 **Validar**: pgTAP (cliente não grava no bucket; cliente não responde por pedido alheio); manual: admin troca o logo; cliente responde a pesquisa normalmente.
 
-### Etapa 1.2 · Dados sensíveis (A-03)
+### Etapa 1.2 · Dados sensíveis (A-03) ✅ (branch `etapa-1-2-dados-sensiveis`)
 **O que muda**
 - Clientes e anon leem barbeiros e produtos **só pelas views** `barbers_public` / `products_public`, recriadas sem `security_invoker` e com apenas as colunas públicas.
 - Remover as políticas "Authenticated users can view active barbers/products" para o papel customer (staff mantém o acesso).
